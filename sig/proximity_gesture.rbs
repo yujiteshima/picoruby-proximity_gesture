@@ -1,0 +1,28 @@
+class ProximityGesture
+  type event = :swipe | :hold | :push | :pull | :release
+
+  @swipe_n: Integer
+  @hold_n: Integer
+  @debounce_n: Integer
+  @present: bool
+  @held: bool
+  @in_run: Integer
+  @out_run: Integer
+  @duration: Integer
+  @distance: Integer
+  @anchor: Integer
+
+  attr_reader near: Integer
+  attr_reader far: Integer
+  attr_reader step: Integer
+
+  def initialize: (rate: Integer, near: Integer, far: Integer, ?swipe_ms: Integer, ?hold_ms: Integer, ?step: Integer, ?debounce_ms: Integer) -> void
+  def reset: () -> self
+  def present?: () -> bool
+  def holding?: () -> bool
+  def distance: () -> Integer?
+  def level: () -> Integer?
+  def update: (Integer? d) -> event?
+
+  private def samples: (Integer ms, Integer rate) -> Integer
+end
